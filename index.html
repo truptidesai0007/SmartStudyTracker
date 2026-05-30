@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTrack | Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-graduation-cap"></i> StudyTrack</h1>
+            <p>Plan your studies, track your progress, smash your goals.</p>
+            
+            <div id="quote-container" class="quote-box">
+                <p id="quote-text">"Success is the sum of small efforts, repeated day in and day out."</p>
+                <small id="quote-author">— Robert Collier</small>
+            </div>
+        </header>
+
+        <section class="dashboard-grid">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <i class="fa-solid fa-circle-check icon-completed"></i>
+                    <div class="stat-info">
+                        <h3 id="completed-tasks">0</h3>
+                        <p>Completed Tasks</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-clock icon-pending"></i>
+                    <div class="stat-info">
+                        <h3 id="pending-tasks">0</h3>
+                        <p>Pending Tasks</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <div class="progress-label">
+                <span>Overall Progress</span>
+                <span id="progress-percentage">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <div class="form-container">
+                <h2><i class="fa-solid fa-plus"></i> Add Study Task</h2>
+                <form id="task-form">
+                    <div class="input-group">
+                        <label for="task-title">Subject / Task</label>
+                        <input type="text" id="task-title" placeholder="e.g., Chemistry Revision" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="task-deadline">Deadline</label>
+                        <input type="date" id="task-deadline" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Add Task</button>
+                </form>
+            </div>
+
+            <div class="list-container">
+                <h2><i class="fa-solid fa-book-open"></i> Your Study Tasks</h2>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <ul id="task-list" class="task-list">
+                    </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
